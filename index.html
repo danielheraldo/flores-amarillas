@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flores Amarillas</title>
+<style>
+  /* --- Fondo noche y estrellas --- */
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #0b0c10 0%, #1c1c1c 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-family: sans-serif;
+  }
+
+  .night {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+  }
+
+  /* --- Césped --- */
+  .grass {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(to top, #0d3b1e 0%, #144a24 100%);
+  }
+
+  .grass-blade {
+    position: absolute;
+    bottom: 0;
+    width: 2px;
+    height: 50px;
+    background: #1e6b35;
+    animation: grow 2s ease-out forwards;
+  }
+
+  @keyframes grow {
+    0% { height: 0; }
+    100% { height: 50px; }
+  }
+
+  /* --- Flores --- */
+  .flowers {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .flower {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pop 1s ease-out forwards;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+
+  .petal {
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    background: radial-gradient(circle at top, #fff176, #fbc02d);
+    border-radius: 50% 50% 50% 50%;
+    transform-origin: bottom center;
+  }
+
+  .petal:nth-child(1) { transform: rotate(0deg) translateY(-20px); }
+  .petal:nth-child(2) { transform: rotate(45deg) translateY(-20px); }
+  .petal:nth-child(3) { transform: rotate(90deg) translateY(-20px); }
+  .petal:nth-child(4) { transform: rotate(135deg) translateY(-20px); }
+  .petal:nth-child(5) { transform: rotate(180deg) translateY(-20px); }
+  .petal:nth-child(6) { transform: rotate(225deg) translateY(-20px); }
+  .petal:nth-child(7) { transform: rotate(270deg) translateY(-20px); }
+  .petal:nth-child(8) { transform: rotate(315deg) translateY(-20px); }
+
+  .center {
+    width: 15px;
+    height: 15px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  /* --- Mensaje --- */
+  .message {
+    position: absolute;
+    bottom: 20px;
+    color: #fff;
+    font-size: 24px;
+    text-shadow: 0 0 10px #000;
+  }
+
+  /* --- Estrellas fugaces --- */
+  .shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(45deg, white, transparent);
+    opacity: 0.8;
+    transform: rotate(45deg) translateX(-100px);
+    animation: shooting 3s linear infinite;
+  }
+
+  @keyframes shooting {
+    0% { transform: translateX(-100px) translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateX(100vw) translateY(200px) rotate(45deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Estrellas -->
+<div class="night">
+  <div class="star" style="top:10%; left:20%;"></div>
+  <div class="star" style="top:30%; left:50%;"></div>
+  <div class="star" style="top:70%; left:80%;"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star" style="animation-delay: 1s;"></div>
+  <div class="shooting-star" style="animation-delay: 2s;"></div>
+</div>
+
+<!-- Césped -->
+<div class="grass"></div>
+
+<!-- Flores -->
+<div class="flowers">
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+  </div>
+
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+  </div>
+
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
+  </div>
+</div>
+
+<div class="message">Estas flores amarillas son para ti</div>
+
+</body>
+</html>
